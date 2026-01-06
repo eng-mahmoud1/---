@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+     <meta charset="UTF-8">
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <title>أمن المعلومات | درعك الرقمي</title>
+     <style>
+          /* تصميم عصري يوحي بالتكنولوجيا */
+          :root {
+               --primary-color: #00ff88;
+               --bg-dark: #0f172a;
+               --card-bg: #1e293b;
+               --text-light: #f8fafc;
+          }
+
+          body {
+               font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+               background-color: var(--bg-dark);
+               color: var(--text-light);
+               margin: 0;
+               line-height: 1.6;
+          }
+
+          header {
+               background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+               padding: 3rem 1rem;
+               text-align: center;
+               border-bottom: 3px solid var(--primary-color);
+          }
+
+          .container {
+               max-width: 1000px;
+               margin: 2rem auto;
+               padding: 0 1rem;
+          }
+
+          .hero-title {
+               font-size: 2.5rem;
+               color: var(--primary-color);
+               text-shadow: 0 0 10px rgba(0, 255, 136, 0.3);
+          }
+
+          /* شبكة المعلومات (Grid) */
+          .grid {
+               display: grid;
+               grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+               gap: 1.5rem;
+               margin-top: 2rem;
+          }
+
+          .card {
+               background: var(--card-bg);
+               padding: 1.5rem;
+               border-radius: 12px;
+               border: 1px solid #334155;
+               transition: 0.3s;
+          }
+
+          .card:hover {
+               transform: translateY(-5px);
+               border-color: var(--primary-color);
+          }
+
+          .card h3 {
+               color: var(--primary-color);
+               margin-top: 0;
+          }
+
+          /* قسم النصائح التفاعلي */
+          .tips-section {
+               background: #1e293b;
+               padding: 2rem;
+               border-radius: 12px;
+               margin-top: 3rem;
+               text-align: center;
+          }
+
+          .btn-tip {
+               background: var(--primary-color);
+               color: #0f172a;
+               border: none;
+               padding: 12px 25px;
+               font-size: 1.1rem;
+               font-weight: bold;
+               border-radius: 8px;
+               cursor: pointer;
+               transition: 0.3s;
+          }
+
+          .btn-tip:hover {
+               background: #00cc6e;
+               box-shadow: 0 0 15px var(--primary-color);
+          }
+
+          #tip-display {
+               margin-top: 1.5rem;
+               font-size: 1.2rem;
+               color: #cbd5e1;
+               min-height: 50px;
+          }
+
+          footer {
+               text-align: center;
+               padding: 2rem;
+               color: #64748b;
+               font-size: 0.9rem;
+          }
+     </style>
+</head>
+
+<body>
+
+     <header>
+          <h1 class="hero-title">دليل أمن المعلومات</h1>
+          <p>حماية بياناتك هي خط الدفاع الأول في العصر الرقمي</p>
+     </header>
+
+     <div class="container">
+          <section>
+               <h2>المبادئ الثلاثة الأساسية (CIA)</h2>
+               <div class="grid">
+                    <div class="card">
+                         <h3>1. السرية (Confidentiality)</h3>
+                         <p>ضمان أن المعلومات لا يطلع عليها إلا الأشخاص المخول لهم فقط، باستخدام التشفير وكلمات المرور.
+                         </p>
+                    </div>
+                    <div class="card">
+                         <h3>2. التكامل (Integrity)</h3>
+                         <p>الحفاظ على صحة البيانات ومنع تعديلها أو العبث بها من قبل جهات غير مصرح لها أثناء نقلها أو
+                              تخزينها.</p>
+                    </div>
+                    <div class="card">
+                         <h3>3. التوافر (Availability)</h3>
+                         <p>ضمان بقاء المعلومات والخدمات متاحة للمستخدمين عند الحاجة إليها ومنع هجمات حجب الخدمة.</p>
+                    </div>
+               </div>
+          </section>
+
+          <section class="tips-section">
+               <h2>نصيحة أمنية سريعة</h2>
+               <p>اضغط على الزر أدناه للحصول على نصيحة لحماية خصوصيتك:</p>
+               <button class="btn-tip" onclick="generateTip()">أعطني نصيحة!</button>
+               <div id="tip-display">اضغط للبدء...</div>
+          </section>
+     </div>
+
+     <footer>
+          جميع الحقوق محفوظة &copy; 2026 | موقع أمن المعلومات
+     </footer>
+
+     <script>
+          const tips = [
+               "استخدم مصادقة ثنائية (2FA) لكل حساباتك المهمة.",
+               "لا تضغط أبداً على روابط مشبوهة في رسائل البريد الإلكتروني.",
+               "اجعل كلمة مرورك تتكون من 12 رمزاً على الأقل تشمل أرقاماً ورموزاً.",
+               "قم بتحديث نظام التشغيل والبرامج فور صدور التحديثات الأمنية.",
+               "تجنب استخدام شبكات الواي فاي العامة للوصول إلى حساباتك البنكية."
+          ];
+
+          function generateTip() {
+               const randomIndex = Math.floor(Math.random() * tips.length);
+               const tipDisplay = document.getElementById('tip-display');
+               tipDisplay.style.opacity = 0;
+
+               setTimeout(() => {
+                    tipDisplay.innerText = tips[randomIndex];
+                    tipDisplay.style.opacity = 1;
+               }, 200);
+          }
+     </script>
+
+</body>
+
+</html>
